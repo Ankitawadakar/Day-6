@@ -1,0 +1,34 @@
+name = input("Enter your name: ")
+daily_goal = input("Enter your daily goal: ")
+
+with open("journal.txt", "a") as file:
+    file.write(f"Name: {name}, Daily Goal: {daily_goal}\n")
+
+print("Your goal has been saved!")
+
+
+Name,Grade,Status
+Alice,A,Pass
+Bob,B,Pass
+Charlie,F,Fail
+
+import csv
+
+with open("students.csv", "r") as file:
+    reader = csv.DictReader(file)
+    
+    print("Students who passed:")
+    for row in reader:
+        if row["Status"] == "Pass":
+            print(row["Name"])
+
+filename = input("Enter the filename to open: ")
+
+try:
+    with open(filename, "r") as file:
+        content = file.read()
+        print("File contents:\n")
+        print(content)
+
+except FileNotFoundError:
+    print("Oops! That file doesn't exist yet.")
